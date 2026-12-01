@@ -8,7 +8,23 @@ from pathlib import Path
 import pytest
 
 from phyling.exception import SeqtypeError
-from phyling.lib._utils import guess_file_seqtype
+from phyling.lib._utils import guess_file_seqtype, guess_seqtype
+
+
+class TestGuessSeqtype:
+    @pytest.mark.parametrize(
+        "seq, expected",
+        [
+            ("ACGT", "dna"),
+            ("ACGTN", "dna"),
+            ("ACGT-N", "dna"),
+            ("ACGU", "rna"),
+            ("ACGUN", "rna"),
+            ("MKLVBXZ", "pep"),
+        ],
+    )
+    def test_ambiguous_nucleotides(self, seq: str, expected: str):
+        assert guess_seqtype(seq) == expected
 
 
 class TestGuessFileSeqtype:
@@ -16,6 +32,11 @@ class TestGuessFileSeqtype:
         fasta = tmp_path / "seqs.fa"
         fasta.write_text(">a\n12345\n>b\nMKLV\n")
         assert guess_file_seqtype(fasta) == "pep"
+
+    def test_dna_with_ambiguous_n(self, tmp_path: Path):
+        fasta = tmp_path / "seqs.fa"
+        fasta.write_text(">a\nATGNNNTAA\n")
+        assert guess_file_seqtype(fasta) == "dna"
 
     def test_gzipped_file(self, tmp_path: Path):
         fasta = tmp_path / "seqs.fa.gz"

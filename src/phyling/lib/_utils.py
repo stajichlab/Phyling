@@ -105,9 +105,9 @@ def guess_seqtype(seq: str, ignore_failed: bool = False) -> Literal["dna", "pep"
     chars.update(seq)
     if "-" in chars:
         chars.remove("-")
-    if chars.issubset(set(NCBICodonTableDNA.nucleotide_alphabet or "GATC" + "N")):
+    if chars.issubset(set((NCBICodonTableDNA.nucleotide_alphabet or "GATC") + "N")):
         return SeqTypes.DNA
-    elif chars.issubset(set(NCBICodonTableRNA.nucleotide_alphabet or "GAUC" + "N")):
+    elif chars.issubset(set((NCBICodonTableRNA.nucleotide_alphabet or "GAUC") + "N")):
         return SeqTypes.RNA
     elif chars.issubset(set(NCBICodonTable.protein_alphabet + "BXZ")):
         return SeqTypes.PEP
