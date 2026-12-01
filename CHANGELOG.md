@@ -9,7 +9,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- DNA sequences containing `N` were misclassified as peptide and RNA sequences containing `N` raised `SeqtypeError` during automatic sequence type detection (#116).
+- DNA sequences containing `N` were misclassified as peptide and RNA sequences containing `N` raised
+  `SeqtypeError` during automatic sequence type detection. [#116](https://github.com/stajichlab/Phyling/pull/116)
 
 ## [2.5.0] - 2026-10-14
 
@@ -177,7 +178,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Use JC instead of GTR for faster phylogenetic inference during filtering step.
 
-- Swap back to FastTree since VeryFastTree stuck occasionally. [#35](https://github.com/stajichlab/PHYling/issues/35)
+- Swap back to FastTree since VeryFastTree stuck occasionally. [#35](https://github.com/stajichlab/Phyling/issues/35)
 
 - Enable --noml option for FastTree during filtering step by default. Users can use --ml in filter module to enable it.
 
