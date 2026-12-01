@@ -9,7 +9,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- DNA sequences containing `N` were misclassified as peptide and RNA sequences containing `N` raised `SeqtypeError` during automatic sequence type detection.
+- DNA sequences containing `N` were misclassified as peptide and RNA sequences containing `N` raised `SeqtypeError` during automatic sequence type detection (#116).
 
 ## [2.5.0] - 2026-10-14
 
